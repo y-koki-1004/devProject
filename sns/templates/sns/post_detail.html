@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>投稿詳細 - SNS演習</title>
+</head>
+<body>
+    <h1>投稿詳細</h1>
+    <p><strong>投稿者:</strong> {{ post.author.username }}</p>
+    <p><strong>内容:</strong> {{ post.content }}</p>
+    <p><strong>ステータス:</strong> {{ post.status_badge }}</p>
+    <p><a href="{% url 'post_list' %}">一覧へ戻る</a></p>
+</body>
+</html>

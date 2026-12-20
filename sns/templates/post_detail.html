@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head> 
+  <title>投稿の詳細</title>
+</head>
+<body>
+    <h1>投稿の詳細</h1>
+    <hr>
+    <p><strong>{{ post.author.username }}</strong></p>
+    <p>{{ post.content }}</p>
+    <p><small>{{ post.created_at }}</small></p>
+    {% if user == post.author %}
+    <a href="{% url 'post_delete' post.pk %}">削除</a>
+    <a href="{% url 'post_edit' post.pk %}">編集</a>
+　　{% endif %}
+    <a href="{% url 'timeline' %}">一覧へ</a>
+<hr>
+
+<a href="{% url 'like_post' post.pk %}">
+    {% if user in post.likes.all %}♥{% else %}♡{% endif %}
+</a>
+<span>{{ post.likes.count }}</span>
+
+<h3>コメント</h3>
+<form method="post">
+     {% csrf_token %}
+     {{ form.as_p}}
+     <button type="submit"> コメントする</button>
+</form>
+
+{% for comment in post.comments.all %}
+    <div class="comment">
+        <strong>{{ comment.author }}</strong>
+        <p>{{ comment.text }}</p>
+    </div>
+{% endfor %}
+<hr>
+</body>
+</html>

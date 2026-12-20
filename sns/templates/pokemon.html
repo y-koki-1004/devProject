@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>ポケモン図鑑</title>
+</head>
+<body>
+    <h1>ポケモン図鑑</h1>
+
+    <form action="" method="get">
+        <label for="name">ポケモン名（英語）:</label>
+        <input type="text" name="name" id="name" placeholder="pikachu">
+        <button type="submit">検索</button>
+    </form>
+
+    <hr>
+
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% else %}
+        <div style="border: 1px solid #ccc; padding: 20px; width: 300px;">
+            <h2>{{ name }}</h2>
+            <img src="{{ image_url }}" alt="{{ name }}" width="150">
+            <p><strong>タイプ:</strong>
+                {% for t in types %}{{ t }} {% endfor %}
+            </p>
+            <p><strong>高さ:</strong> {{ height }}</p>
+            <p><strong>重さ:</strong> {{ weight }}</p>
+        </div>
+    {% endif %}
+</body>
+</html>

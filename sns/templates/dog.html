@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>犬の画像アプリ</title>
+</head>
+<body>
+    <h1>ランダム犬画像アプリ 🐶</h1>
+
+    <form action="" method="get">
+        <button type="submit">別の犬を表示</button>
+    </form>
+
+    <hr>
+
+    <div style="border: 1px solid #ccc; padding: 20px; width: 400px;">
+        <img src="{{ image_url }}" alt="犬の画像" style="max-width: 100%;">
+        <p><small>ステータス: {{ status }}</small></p>
+    </div>
+</body>
+</html>
