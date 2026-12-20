@@ -1,3 +1,3 @@
-DjangoS
+Django
 waitress
 python-dotenv
